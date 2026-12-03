@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent/supabase temp & secrets
+.agents/mcp_config.json
+supabase/.temp/
