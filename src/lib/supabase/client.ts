@@ -1,10 +1,13 @@
 import { createBrowserClient } from '@supabase/ssr'
 
 export function createClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const supabaseUrl =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    (typeof window === 'undefined' ? 'https://placeholder.supabase.co' : '')
   const supabaseAnonKey =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    (typeof window === 'undefined' ? 'placeholder-anon-key' : '')
 
   return createBrowserClient(supabaseUrl, supabaseAnonKey)
 }
